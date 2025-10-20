@@ -1,0 +1,622 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IB Biology Extended Essay Navigator</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        /* Style for the step transitions */
+        .step {
+            display: none;
+            opacity: 0;
+            transition: opacity 0.5s ease-in-out;
+        }
+        .step.active {
+            display: block;
+            opacity: 1;
+        }
+        .progress-bar-fill {
+            transition: width 0.5s ease-in-out;
+        }
+        /* Custom styles for a more calming, academic feel */
+        .card {
+            background-color: #ffffff;
+            border: 1px solid #e2e8f0;
+            border-radius: 0.75rem;
+            box-shadow: 0 4px 12px -1px rgba(0, 0, 0, 0.07), 0 2px 8px -1px rgba(0, 0, 0, 0.04);
+        }
+        .btn-primary {
+            background-color: #3b82f6; /* blue-500 */
+            color: white;
+            font-weight: 500;
+            padding: 0.75rem 1.5rem;
+            border-radius: 0.5rem;
+            transition: all 0.2s ease-in-out;
+            box-shadow: 0 1px 3px 0 rgba(0,0,0,.1), 0 1px 2px 0 rgba(0,0,0,.06);
+        }
+        .btn-primary:hover {
+            background-color: #2563eb; /* blue-600 */
+            transform: translateY(-2px);
+            box-shadow: 0 4px 6px -1px rgba(0,0,0,.1), 0 2px 4px -1px rgba(0,0,0,.06);
+        }
+        .btn-secondary {
+            background-color: #f1f5f9; /* slate-100 */
+            color: #475569; /* slate-600 */
+            font-weight: 500;
+            padding: 0.75rem 1.5rem;
+            border-radius: 0.5rem;
+            transition: all 0.2s ease-in-out;
+             box-shadow: 0 1px 3px 0 rgba(0,0,0,.1), 0 1px 2px 0 rgba(0,0,0,.06);
+        }
+        .btn-secondary:hover {
+            background-color: #e2e8f0; /* slate-200 */
+            transform: translateY(-2px);
+            box-shadow: 0 4px 6px -1px rgba(0,0,0,.1), 0 2px 4px -1px rgba(0,0,0,.06);
+        }
+        h1, h2, h3 {
+            font-weight: 600;
+        }
+        /* Checklist styling */
+        .checklist-item.completed span {
+            text-decoration: line-through;
+            color: #9ca3af; /* gray-400 */
+        }
+        .checklist-item.completed svg {
+             color: #22c55e; /* green-500 */
+        }
+        .lang-btn {
+            padding: 0.5rem 1rem;
+            border-radius: 0.375rem;
+            font-weight: 500;
+            transition: all 0.2s ease-in-out;
+            border: 1px solid transparent;
+        }
+        .lang-btn.active {
+            background-color: #3b82f6;
+            color: white;
+            border-color: #3b82f6;
+        }
+        .lang-btn:not(.active) {
+            background-color: white;
+            color: #475569;
+            border-color: #cbd5e1;
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800">
+
+    <div class="container mx-auto p-4 sm:p-6 lg:p-8 max-w-4xl">
+        <header class="text-center mb-8">
+            <div class="flex justify-center items-center gap-3">
+                 <svg xmlns="http://www.w3.org/2000/svg" class="h-10 w-10 text-blue-500" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z" />
+                </svg>
+                <h1 class="text-3xl sm:text-4xl font-bold text-blue-600" data-translate-key="main_title">IB Biology Extended Essay Navigator</h1>
+            </div>
+            <p class="mt-2 text-lg text-slate-600" data-translate-key="subtitle">A Step-by-Step Guide to Success (and Sanity!)</p>
+            <div class="mt-4 flex justify-center items-center space-x-2">
+                <button id="lang-en" class="lang-btn active" onclick="setLanguage('en')">English</button>
+                <button id="lang-es" class="lang-btn" onclick="setLanguage('es')">Español</button>
+            </div>
+        </header>
+
+        <!-- Progress Bar -->
+        <div class="w-full bg-slate-200 rounded-full h-4 mb-2 card">
+            <div id="progressBar" class="bg-blue-500 h-4 rounded-full progress-bar-fill" style="width: 0%;"></div>
+        </div>
+        <div id="progressLabel" class="text-center text-sm font-medium text-slate-600 mb-8" data-translate-key="progress_label">Step 1 of 7: Introduction</div>
+
+        <main id="navigator">
+            <!-- All step content will now be populated by JavaScript -->
+            <!-- Step 1: Introduction -->
+            <div id="step-1" class="step active card p-6 sm:p-8" data-step-title-key="step1_title">
+                <h2 class="text-2xl font-bold mb-4 flex items-center gap-3"><svg xmlns="http://www.w3.org/2000/svg" class="h-7 w-7 text-blue-500" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M14.828 14.828a4 4 0 01-5.656 0M9 10h.01M15 10h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" /></svg><span data-translate-key="step1_heading">Welcome, IB Biologist!</span></h2>
+                <p class="mb-4 text-slate-700" data-translate-key="step1_p1">This guide is here to break down the Extended Essay into manageable steps. The EE is a marathon, not a sprint. It's a chance to become an expert on a topic you're passionate about. It's okay to feel overwhelmed at first—every researcher does! The key is to take it one step at a time.</p>
+                <div class="bg-yellow-100 border-l-4 border-yellow-500 text-yellow-800 p-4 rounded-md mb-6">
+                    <h3 class="font-bold" data-translate-key="step1_mindset_h">Mindset Shift: It's a Journey, Not a Test</h3>
+                    <p data-translate-key="step1_mindset_p">Think of this not as a huge assignment you can "fail," but as a process of discovery. You'll have moments of confusion and moments of breakthrough. That's the scientific process! We're not looking for perfection; we're looking for your curiosity, persistence, and growth.</p>
+                </div>
+                <div class="mt-8 flex justify-end">
+                    <button onclick="nextStep(2)" class="btn-primary" data-translate-key="begin_btn">Let's Begin!</button>
+                </div>
+            </div>
+
+            <!-- Step 2: Finding a Topic & Research Question -->
+            <div id="step-2" class="step card p-6 sm:p-8" data-step-title-key="step2_title">
+                <h2 class="text-2xl font-bold mb-4 flex items-center gap-3"><svg xmlns="http://www.w3.org/2000/svg" class="h-7 w-7 text-blue-500" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" /></svg><span data-translate-key="step2_heading">Step 2: Finding Your Focus</span></h2>
+                <h3 class="text-xl font-semibold mb-2" data-translate-key="step2_h3_1">Brainstorming a Topic</h3>
+                <p class="mb-4" data-translate-key="step2_p1">The best EE topics come from your own curiosity. Think about:</p>
+                <ul class="list-disc list-inside mb-4 space-y-2 text-slate-700">
+                    <li data-translate-key="step2_li1">Topics from biology class that you wanted to learn more about.</li>
+                    <li data-translate-key="step2_li2">Environmental issues in your local area (like right here in Iowa!).</li>
+                    <li data-translate-key="step2_li3">A specific organism, ecosystem, or biological process you find fascinating.</li>
+                </ul>
+                <div class="bg-green-100 border-l-4 border-green-500 text-green-800 p-4 rounded-md mb-6">
+                    <h3 class="font-bold" data-translate-key="step2_example_h">Example Idea: Tallgrass Prairie Ecology</h3>
+                    <p class="mb-2" data-translate-key="step2_example_p">Your own teacher, Nate, lives on a reconstructed prairie! This could inspire questions like: "How does the biodiversity of insects differ between a reconstructed tallgrass prairie and a conventional lawn?" or "What is the effect of a specific soil nutrient on the growth of Big Bluestem grass?"</p>
+                </div>
+                <h3 class="text-xl font-semibold mb-2" data-translate-key="step2_h3_2">Developing a Research Question (RQ)</h3>
+                <p class="mb-4" data-translate-key="step2_p2">Your RQ is the single most important part of your EE. It must be:</p>
+                 <ul class="list-disc list-inside mb-4 space-y-2 text-slate-700">
+                    <li data-translate-key="step2_rq_li1"><strong class="text-blue-600" data-translate-key="focused">Focused:</strong> Not "about plants," but "How does soil pH affect the germination rate of 𝘗𝘶𝘳𝘱𝘭𝘦 𝘊𝘰𝘯𝘦𝘧𝘭𝘰𝘸𝘦𝘳 (𝘌𝘤𝘩𝘪𝘯𝘢𝘤𝘦𝘢 𝘱𝘶𝘳𝘱𝘶𝘳𝘦𝘢)?"</li>
+                    <li data-translate-key="step2_rq_li2"><strong class="text-blue-600" data-translate-key="testable">Arguable/Testable:</strong> You must be able to collect and analyze data to answer it. A question like "Is photosynthesis important?" is not debatable.</li>
+                    <li data-translate-key="step2_rq_li3"><strong class="text-blue-600" data-translate-key="feasible">Feasible:</strong> Can you actually do this experiment in the time you have with the resources available at your school?</li>
+                </ul>
+                <div class="mt-8 flex justify-between">
+                    <button onclick="prevStep(1)" class="btn-secondary" data-translate-key="back_btn">Back</button>
+                    <button onclick="nextStep(3)" class="btn-primary" data-translate-key="next_rubric_btn">Next: The Rubric</button>
+                </div>
+            </div>
+
+            <!-- Step 3: Understanding the Criteria -->
+            <div id="step-3" class="step card p-6 sm:p-8" data-step-title-key="step3_title">
+                <h2 class="text-2xl font-bold mb-4 flex items-center gap-3"><svg xmlns="http://www.w3.org/2000/svg" class="h-7 w-7 text-blue-500" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" /></svg><span data-translate-key="step3_heading">Step 3: Decoding the Rubric</span></h2>
+                <p class="mb-4" data-translate-key="step3_p1">The rubric is your map to a good grade. It's not a secret code! Let's break down the key criteria based on the latest IB guidelines. Think of these as goals, not hurdles.</p>
+                <div class="space-y-4">
+                    <div class="p-4 rounded-lg bg-slate-100"><h3 class="font-bold text-blue-700" data-translate-key="critA_h">Criterion A: Focus and Method (6 marks)</h3><p class="text-sm text-slate-700" data-translate-key="critA_p">Is your topic and research question clear and focused? Is your method to investigate it appropriate and well-explained? This is your experimental plan.</p></div>
+                    <div class="p-4 rounded-lg bg-slate-100"><h3 class="font-bold text-blue-700" data-translate-key="critB_h">Criterion B: Knowledge and Understanding (6 marks)</h3><p class="text-sm text-slate-700" data-translate-key="critB_p">Do you clearly understand the biology behind your question? Are you using terminology correctly? This is where your background research shines.</p></div>
+                    <div class="p-4 rounded-lg bg-slate-100"><h3 class="font-bold text-blue-700" data-translate-key="critC_h">Criterion C: Critical Thinking (12 marks)</h3><p class="text-sm text-slate-700" data-translate-key="critC_p">This is the big one! It's about how you analyze your data, discuss your results, identify limitations in your experiment, and form a conclusion. It’s the "so what?" of your paper.</p></div>
+                    <div class="p-4 rounded-lg bg-slate-100"><h3 class="font-bold text-blue-700" data-translate-key="critD_h">Criterion D: Presentation (4 marks)</h3><p class="text-sm text-slate-700" data-translate-key="critD_p">Is your essay well-structured, clear, and within the 4,000-word limit? Are your graphs and tables easy to read? This is about professionalism.</p></div>
+                    <div class="p-4 rounded-lg bg-slate-100"><h3 class="font-bold text-blue-700" data-translate-key="critE_h">Criterion E: Engagement (6 marks)</h3><p class="text-sm text-slate-700" data-translate-key="critE_p">This is assessed through your Reflections on Planning and Progress Form (RPPF). It's about showing your process, your challenges, and your intellectual journey. It's proof that you were an engaged researcher!</p></div>
+                </div>
+                 <div class="bg-yellow-100 border-l-4 border-yellow-500 text-yellow-800 p-4 rounded-md mt-6">
+                    <h3 class="font-bold" data-translate-key="reminder_h">Friendly Reminder</h3>
+                    <p data-translate-key="reminder_p">You don't need to be perfect in every category from day one. This is a guide for what to aim for as you work. We'll revisit these criteria throughout the process.</p>
+                </div>
+                <div class="mt-8 flex justify-between">
+                    <button onclick="prevStep(2)" class="btn-secondary" data-translate-key="back_btn">Back</button>
+                    <button onclick="nextStep(4)" class="btn-primary" data-translate-key="next_research_btn">Next: Research & Methods</button>
+                </div>
+            </div>
+
+            <!-- Step 4: Research and Methodology -->
+            <div id="step-4" class="step card p-6 sm:p-8" data-step-title-key="step4_title">
+                 <h2 class="text-2xl font-bold mb-4 flex items-center gap-3"><svg xmlns="http://www.w3.org/2000/svg" class="h-7 w-7 text-blue-500" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M12 6.253v11.494m-9-5.747h18" /></svg><svg xmlns="http://www.w3.org/2000/svg" class="h-7 w-7 text-blue-500 -ml-8" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z" /></svg><span data-translate-key="step4_heading">Step 4: The Plan - Research & Method</span></h2>
+                <h3 class="text-xl font-semibold mb-2" data-translate-key="step4_h3_1">Background Research (Criterion B)</h3>
+                <p class="mb-4" data-translate-key="step4_p1">Before you start your experiment, you need to become a mini-expert. Use academic databases (like Google Scholar, JSTOR) to find scientific papers related to your topic. This research will form your introduction.</p>
+                <ul class="list-disc list-inside mb-4 space-y-2 text-slate-700">
+                    <li data-translate-key="step4_li1">What is already known about this topic?</li>
+                    <li data-translate-key="step4_li2">What are the key biological principles at play?</li>
+                    <li data-translate-key="step4_li3">This will help you form a testable hypothesis.</li>
+                </ul>
+                <h3 class="text-xl font-semibold mb-2" data-translate-key="step4_h3_2">Designing Your Method (Criterion A)</h3>
+                <p class="mb-4" data-translate-key="step4_p2">This is your recipe for the experiment. It needs to be so detailed that another student could repeat your experiment exactly. Include:</p>
+                <ul class="list-disc list-inside mb-4 space-y-2 text-slate-700">
+                    <li data-translate-key="step4_method_li1"><strong class="text-blue-600" data-translate-key="variables">Variables:</strong> Clearly state your independent, dependent, and controlled variables.</li>
+                    <li data-translate-key="step4_method_li2"><strong class="text-blue-600" data-translate-key="materials">Materials:</strong> A precise list of all equipment and chemicals.</li>
+                    <li data-translate-key="step4_method_li3"><strong class="text-blue-600" data-translate-key="procedure">Procedure:</strong> A numbered, step-by-step list of what you will do.</li>
+                    <li data-translate-key="step4_method_li4"><strong class="text-blue-600" data-translate-key="datacollection">Data Collection:</strong> How will you measure and record your results? Plan for multiple trials (at least 5 is a good rule of thumb).</li>
+                </ul>
+                <div class="bg-yellow-100 border-l-4 border-yellow-500 text-yellow-800 p-4 rounded-md mt-6">
+                    <h3 class="font-bold" data-translate-key="not_perfect_h">It Won't Be Perfect (And That's OK!)</h3>
+                    <p data-translate-key="not_perfect_p">No experiment is flawless. You might forget a step, or your results might be weird. <strong class="font-semibold" data-translate-key="not_failure">This is not failure!</strong> It's a learning opportunity. You will discuss these limitations later (Criterion C), which shows you're a critical thinker.</p>
+                </div>
+                <div class="mt-8 flex justify-between">
+                    <button onclick="prevStep(3)" class="btn-secondary" data-translate-key="back_btn">Back</button>
+                    <button onclick="nextStep(5)" class="btn-primary" data-translate-key="next_data_btn">Next: Data & Analysis</button>
+                </div>
+            </div>
+
+            <!-- Step 5: Data Collection & Analysis -->
+            <div id="step-5" class="step card p-6 sm:p-8" data-step-title-key="step5_title">
+                <h2 class="text-2xl font-bold mb-4 flex items-center gap-3"><svg xmlns="http://www.w3.org/2000/svg" class="h-7 w-7 text-blue-500" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" /></svg><span data-translate-key="step5_heading">Step 5: The Fun Part - Data!</span></h2>
+                <p class="mb-4" data-translate-key="step5_p1">You've done the experiment, now you have the raw data. It's time to make sense of it all.</p>
+                <h3 class="text-xl font-semibold mb-2" data-translate-key="step5_h3_1">Processing Your Data</h3>
+                <p class="mb-4" data-translate-key="step5_p2">Don't just present a giant table of raw numbers. Process your data by calculating:</p>
+                <ul class="list-disc list-inside mb-4 space-y-2 text-slate-700">
+                    <li data-translate-key="step5_li1">Averages (mean)</li>
+                    <li data-translate-key="step5_li2">Standard deviation (to show the spread of your data)</li>
+                    <li data-translate-key="step5_li3">Rates of reaction, percentages, etc.</li>
+                </ul>
+                <h3 class="text-xl font-semibold mb-2" data-translate-key="step5_h3_2">Presenting Your Data (Criterion D)</h3>
+                <p class="mb-4" data-translate-key="step5_p3">Use clear, well-labeled tables and graphs. Every graph should have:</p>
+                <ul class="list-disc list-inside mb-4 space-y-2 text-slate-700">
+                    <li data-translate-key="step5_graph_li1">A descriptive title.</li>
+                    <li data-translate-key="step5_graph_li2">Labeled axes with units.</li>
+                    <li data-translate-key="step5_graph_li3">A legend or key if needed.</li>
+                    <li data-translate-key="step5_graph_li4">Error bars (using standard deviation) are a great way to show data variability and score high marks!</li>
+                </ul>
+                <h3 class="text-xl font-semibold mb-2" data-translate-key="step5_h3_3">Statistical Analysis (Criterion C)</h3>
+                <p class="mb-4" data-translate-key="step5_p4">To reach the top bands for Critical Thinking, you should perform a statistical test to see if your results are significant. A t-test is common for comparing two means. This provides mathematical evidence for your conclusion.</p>
+                 <div class="bg-green-100 border-l-4 border-green-500 text-green-800 p-4 rounded-md mt-6">
+                    <h3 class="font-bold" data-translate-key="weird_results_h">What if my results are weird or "wrong"?</h3>
+                    <p data-translate-key="weird_results_p">Unexpected results are often more interesting than expected ones! If your data doesn't support your hypothesis, that's fine! Your job is to analyze <span class="font-semibold" data-translate-key="what_you_found">what you found</span>, not what you hoped to find. Discussing why you got those results is excellent critical thinking.</p>
+                </div>
+                <div class="mt-8 flex justify-between">
+                    <button onclick="prevStep(4)" class="btn-secondary" data-translate-key="back_btn">Back</button>
+                    <button onclick="nextStep(6)" class="btn-primary" data-translate-key="next_writing_btn">Next: Writing the Essay</button>
+                </div>
+            </div>
+
+            <!-- Step 6: Writing the Essay -->
+            <div id="step-6" class="step card p-6 sm:p-8" data-step-title-key="step6_title">
+                <h2 class="text-2xl font-bold mb-4 flex items-center gap-3"><svg xmlns="http://www.w3.org/2000/svg" class="h-7 w-7 text-blue-500" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" /></svg><span data-translate-key="step6_heading">Step 6: Telling Your Story - Writing the Essay</span></h2>
+                <p class="mb-4" data-translate-key="step6_p1">You've done the hard work, now it's time to write it up. Follow this structure for a clear, logical essay (Criterion D).</p>
+                <ul class="list-none space-y-3">
+                    <li class="p-3 bg-slate-100 rounded-lg"><strong data-translate-key="struct_title">Title Page:</strong> <span data-translate-key="struct_title_desc">Title, RQ, subject, word count.</span></li>
+                    <li class="p-3 bg-slate-100 rounded-lg"><strong data-translate-key="struct_contents">Contents Page.</strong></li>
+                    <li class="p-3 bg-slate-100 rounded-lg"><strong data-translate-key="struct_intro">Introduction:</strong> <span data-translate-key="struct_intro_desc">Hook the reader, provide background context from your research, state your RQ and hypothesis. (approx. 500 words)</span></li>
+                    <li class="p-3 bg-slate-100 rounded-lg"><strong data-translate-key="struct_method">Methodology:</strong> <span data-translate-key="struct_method_desc">Your detailed experimental plan. (approx. 500-700 words)</span></li>
+                    <li class="p-3 bg-slate-100 rounded-lg"><strong data-translate-key="struct_results">Results & Analysis:</strong> <span data-translate-key="struct_results_desc">Present your processed data in tables/graphs and describe the key findings. <span class="font-semibold" data-translate-key="do_not_explain">Do not</span> explain why yet. (approx. 800-1000 words)</span></li>
+                    <li class="p-3 bg-slate-100 rounded-lg"><strong data-translate-key="struct_discussion">Discussion/Conclusion:</strong> <span data-translate-key="struct_discussion_desc">This is the core of your essay (Criterion C). State your conclusion in relation to your RQ. Explain your results using biological principles. Discuss limitations, errors, and suggest specific improvements. (approx. 1000-1500 words)</span></li>
+                    <li class="p-3 bg-slate-100 rounded-lg"><strong data-translate-key="struct_bib">Bibliography:</strong> <span data-translate-key="struct_bib_desc">Properly formatted citations.</span></li>
+                    <li class="p-3 bg-slate-100 rounded-lg"><strong data-translate-key="struct_append">Appendices (if needed).</strong></li>
+                </ul>
+                <div class="bg-yellow-100 border-l-4 border-yellow-500 text-yellow-800 p-4 rounded-md mt-6">
+                    <h3 class="font-bold" data-translate-key="rppf_h">The RPPF (Criterion E)</h3>
+                    <p data-translate-key="rppf_p">Don't forget your reflections! In your three reflection sessions with your supervisor, be honest about your journey. What went well? What was a struggle? How did you solve problems? This is where you show your engagement and growth as a researcher.</p>
+                </div>
+                <div class="mt-8 flex justify-between">
+                    <button onclick="prevStep(5)" class="btn-secondary" data-translate-key="back_btn">Back</button>
+                    <button onclick="nextStep(7)" class="btn-primary" data-translate-key="next_checklist_btn">Next: Final Checklist</button>
+                </div>
+            </div>
+
+            <!-- Step 7: Final Checklist -->
+            <div id="step-7" class="step card p-6 sm:p-8" data-step-title-key="step7_title">
+                <h2 class="text-2xl font-bold mb-4 flex items-center gap-3"><svg xmlns="http://www.w3.org/2000/svg" class="h-7 w-7 text-blue-500" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" /></svg><span data-translate-key="step7_heading">Step 7: The Finish Line - Final Checklist</span></h2>
+                <p class="mb-4" data-translate-key="step7_p1">You are almost there! Before you submit, go through this final checklist. Getting a fresh pair of eyes (a friend or family member) to read it for clarity is also a great idea.</p>
+                <div id="checklist" class="space-y-3">
+                    <label class="flex items-center p-3 bg-slate-100 rounded-lg hover:bg-slate-200 cursor-pointer checklist-item"><input type="checkbox" class="h-5 w-5 rounded border-gray-300 text-blue-600 focus:ring-blue-500"><span class="ml-3 text-slate-800" data-translate-key="check1">Is my Research Question clearly stated on the title page and in the introduction?</span></label>
+                    <label class="flex items-center p-3 bg-slate-100 rounded-lg hover:bg-slate-200 cursor-pointer checklist-item"><input type="checkbox" class="h-5 w-5 rounded border-gray-300 text-blue-600 focus:ring-blue-500"><span class="ml-3 text-slate-800" data-translate-key="check2">Is the essay under 4,000 words?</span></label>
+                    <label class="flex items-center p-3 bg-slate-100 rounded-lg hover:bg-slate-200 cursor-pointer checklist-item"><input type="checkbox" class="h-5 w-5 rounded border-gray-300 text-blue-600 focus:ring-blue-500"><span class="ml-3 text-slate-800" data-translate-key="check3">Are all my graphs and tables numbered, titled, and have clear labels/units?</span></label>
+                    <label class="flex items-center p-3 bg-slate-100 rounded-lg hover:bg-slate-200 cursor-pointer checklist-item"><input type="checkbox" class="h-5 w-5 rounded border-gray-300 text-blue-600 focus:ring-blue-500"><span class="ml-3 text-slate-800" data-translate-key="check4">Have I discussed limitations and suggested realistic improvements?</span></label>
+                    <label class="flex items-center p-3 bg-slate-100 rounded-lg hover:bg-slate-200 cursor-pointer checklist-item"><input type="checkbox" class="h-5 w-5 rounded border-gray-300 text-blue-600 focus:ring-blue-500"><span class="ml-3 text-slate-800" data-translate-key="check5">Is my conclusion directly supported by my data?</span></label>
+                    <label class="flex items-center p-3 bg-slate-100 rounded-lg hover:bg-slate-200 cursor-pointer checklist-item"><input type="checkbox" class="h-5 w-5 rounded border-gray-300 text-blue-600 focus:ring-blue-500"><span class="ml-3 text-slate-800" data-translate-key="check6">Is my bibliography consistently formatted?</span></label>
+                    <label class="flex items-center p-3 bg-slate-100 rounded-lg hover:bg-slate-200 cursor-pointer checklist-item"><input type="checkbox" class="h-5 w-5 rounded border-gray-300 text-blue-600 focus:ring-blue-500"><span class="ml-3 text-slate-800" data-translate-key="check7">Have I completed my RPPF form?</span></label>
+                </div>
+                <div class="mt-8 text-center">
+                    <h3 class="text-2xl font-bold text-green-600" data-translate-key="congrats_h">Congratulations!</h3>
+                    <p class="mt-2 text-slate-700" data-translate-key="congrats_p">You have completed a major piece of independent academic research. Regardless of the outcome, you have gained invaluable skills in research, critical thinking, and perseverance. You should be incredibly proud of your effort!</p>
+                </div>
+                <div class="mt-8 flex justify-between">
+                    <button onclick="prevStep(6)" class="btn-secondary" data-translate-key="back_btn">Back</button>
+                    <button onclick="restart()" class="btn-primary" data-translate-key="restart_btn">Start Over</button>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script>
+        let currentStep = 1;
+        const totalSteps = 7;
+        let currentLang = 'en';
+
+        const translations = {
+            en: {
+                main_title: "IB Biology Extended Essay Navigator",
+                subtitle: "A Step-by-Step Guide to Success (and Sanity!)",
+                progress_label: "Step {step} of {total}: {title}",
+                step1_title: "Introduction",
+                step1_heading: "Welcome, IB Biologist!",
+                step1_p1: "This guide is here to break down the Extended Essay into manageable steps. The EE is a marathon, not a sprint. It's a chance to become an expert on a topic you're passionate about. It's okay to feel overwhelmed at first—every researcher does! The key is to take it one step at a time.",
+                step1_mindset_h: "Mindset Shift: It's a Journey, Not a Test",
+                step1_mindset_p: "Think of this not as a huge assignment you can 'fail,' but as a process of discovery. You'll have moments of confusion and moments of breakthrough. That's the scientific process! We're not looking for perfection; we're looking for your curiosity, persistence, and growth.",
+                begin_btn: "Let's Begin!",
+                back_btn: "Back",
+                step2_title: "Finding Your Focus",
+                step2_heading: "Step 2: Finding Your Focus",
+                step2_h3_1: "Brainstorming a Topic",
+                step2_p1: "The best EE topics come from your own curiosity. Think about:",
+                step2_li1: "Topics from biology class that you wanted to learn more about.",
+                step2_li2: "Environmental issues in your local area (like right here in Iowa!).",
+                step2_li3: "A specific organism, ecosystem, or biological process you find fascinating.",
+                step2_example_h: "Example Idea: Tallgrass Prairie Ecology",
+                step2_example_p: 'Your own teacher, Nate, lives on a reconstructed prairie! This could inspire questions like: "How does the biodiversity of insects differ between a reconstructed tallgrass prairie and a conventional lawn?" or "What is the effect of a specific soil nutrient on the growth of Big Bluestem grass?"',
+                step2_h3_2: "Developing a Research Question (RQ)",
+                step2_p2: "Your RQ is the single most important part of your EE. It must be:",
+                focused: "Focused:",
+                step2_rq_li1: ' Not "about plants," but "How does soil pH affect the germination rate of 𝘗𝘶𝘳𝘱𝘭𝘦 𝘊𝘰𝘯𝘦𝘧𝘭𝘰𝘸𝘦𝘳 (𝘌𝘤𝘩𝘪𝘯𝘢𝘤𝘦𝘢 𝘱𝘶𝘳𝘱𝘶𝘳𝘦𝘢)?"',
+                testable: "Arguable/Testable:",
+                step2_rq_li2: ' You must be able to collect and analyze data to answer it. A question like "Is photosynthesis important?" is not debatable.',
+                feasible: "Feasible:",
+                step2_rq_li3: " Can you actually do this experiment in the time you have with the resources available at your school?",
+                next_rubric_btn: "Next: The Rubric",
+                step3_title: "Decoding the Rubric",
+                step3_heading: "Step 3: Decoding the Rubric",
+                step3_p1: "The rubric is your map to a good grade. It's not a secret code! Let's break down the key criteria based on the latest IB guidelines. Think of these as goals, not hurdles.",
+                critA_h: "Criterion A: Focus and Method (6 marks)",
+                critA_p: "Is your topic and research question clear and focused? Is your method to investigate it appropriate and well-explained? This is your experimental plan.",
+                critB_h: "Criterion B: Knowledge and Understanding (6 marks)",
+                critB_p: "Do you clearly understand the biology behind your question? Are you using terminology correctly? This is where your background research shines.",
+                critC_h: "Criterion C: Critical Thinking (12 marks)",
+                critC_p: "This is the big one! It's about how you analyze your data, discuss your results, identify limitations in your experiment, and form a conclusion. It’s the \"so what?\" of your paper.",
+                critD_h: "Criterion D: Presentation (4 marks)",
+                critD_p: "Is your essay well-structured, clear, and within the 4,000-word limit? Are your graphs and tables easy to read? This is about professionalism.",
+                critE_h: "Criterion E: Engagement (6 marks)",
+                critE_p: "This is assessed through your Reflections on Planning and Progress Form (RPPF). It's about showing your process, your challenges, and your intellectual journey. It's proof that you were an engaged researcher!",
+                reminder_h: "Friendly Reminder",
+                reminder_p: "You don't need to be perfect in every category from day one. This is a guide for what to aim for as you work. We'll revisit these criteria throughout the process.",
+                next_research_btn: "Next: Research & Methods",
+                step4_title: "Research & Methods",
+                step4_heading: "Step 4: The Plan - Research & Method",
+                step4_h3_1: "Background Research (Criterion B)",
+                step4_p1: "Before you start your experiment, you need to become a mini-expert. Use academic databases (like Google Scholar, JSTOR) to find scientific papers related to your topic. This research will form your introduction.",
+                step4_li1: "What is already known about this topic?",
+                step4_li2: "What are the key biological principles at play?",
+                step4_li3: "This will help you form a testable hypothesis.",
+                step4_h3_2: "Designing Your Method (Criterion A)",
+                step4_p2: "This is your recipe for the experiment. It needs to be so detailed that another student could repeat your experiment exactly. Include:",
+                variables: "Variables:",
+                step4_method_li1: " Clearly state your independent, dependent, and controlled variables.",
+                materials: "Materials:",
+                step4_method_li2: " A precise list of all equipment and chemicals.",
+                procedure: "Procedure:",
+                step4_method_li3: " A numbered, step-by-step list of what you will do.",
+                datacollection: "Data Collection:",
+                step4_method_li4: " How will you measure and record your results? Plan for multiple trials (at least 5 is a good rule of thumb).",
+                not_perfect_h: "It Won't Be Perfect (And That's OK!)",
+                not_perfect_p: "No experiment is flawless. You might forget a step, or your results might be weird. <strong class=\"font-semibold\" data-translate-key=\"not_failure\">This is not failure!</strong> It's a learning opportunity. You will discuss these limitations later (Criterion C), which shows you're a critical thinker.",
+                not_failure: "This is not failure!",
+                next_data_btn: "Next: Data & Analysis",
+                step5_title: "Data & Analysis",
+                step5_heading: "Step 5: The Fun Part - Data!",
+                step5_p1: "You've done the experiment, now you have the raw data. It's time to make sense of it all.",
+                step5_h3_1: "Processing Your Data",
+                step5_p2: "Don't just present a giant table of raw numbers. Process your data by calculating:",
+                step5_li1: "Averages (mean)",
+                step5_li2: "Standard deviation (to show the spread of your data)",
+                step5_li3: "Rates of reaction, percentages, etc.",
+                step5_h3_2: "Presenting Your Data (Criterion D)",
+                step5_p3: "Use clear, well-labeled tables and graphs. Every graph should have:",
+                step5_graph_li1: "A descriptive title.",
+                step5_graph_li2: "Labeled axes with units.",
+                step5_graph_li3: "A legend or key if needed.",
+                step5_graph_li4: "Error bars (using standard deviation) are a great way to show data variability and score high marks!",
+                step5_h3_3: "Statistical Analysis (Criterion C)",
+                step5_p4: "To reach the top bands for Critical Thinking, you should perform a statistical test to see if your results are significant. A t-test is common for comparing two means. This provides mathematical evidence for your conclusion.",
+                weird_results_h: "What if my results are weird or \"wrong\"?",
+                weird_results_p: "Unexpected results are often more interesting than expected ones! If your data doesn't support your hypothesis, that's fine! Your job is to analyze <span class=\"font-semibold\" data-translate-key=\"what_you_found\">what you found</span>, not what you hoped to find. Discussing why you got those results is excellent critical thinking.",
+                what_you_found: "what you found",
+                next_writing_btn: "Next: Writing the Essay",
+                step6_title: "Writing the Essay",
+                step6_heading: "Step 6: Telling Your Story - Writing the Essay",
+                step6_p1: "You've done the hard work, now it's time to write it up. Follow this structure for a clear, logical essay (Criterion D).",
+                struct_title: "Title Page:",
+                struct_title_desc: " Title, RQ, subject, word count.",
+                struct_contents: "Contents Page.",
+                struct_intro: "Introduction:",
+                struct_intro_desc: " Hook the reader, provide background context from your research, state your RQ and hypothesis. (approx. 500 words)",
+                struct_method: "Methodology:",
+                struct_method_desc: " Your detailed experimental plan. (approx. 500-700 words)",
+                struct_results: "Results & Analysis:",
+                struct_results_desc: " Present your processed data in tables/graphs and describe the key findings. <span class=\"font-semibold\" data-translate-key=\"do_not_explain\">Do not</span> explain why yet. (approx. 800-1000 words)",
+                do_not_explain: "Do not",
+                struct_discussion: "Discussion/Conclusion:",
+                struct_discussion_desc: " This is the core of your essay (Criterion C). State your conclusion in relation to your RQ. Explain your results using biological principles. Discuss limitations, errors, and suggest specific improvements. (approx. 1000-1500 words)",
+                struct_bib: "Bibliography:",
+                struct_bib_desc: " Properly formatted citations.",
+                struct_append: "Appendices (if needed).",
+                rppf_h: "The RPPF (Criterion E)",
+                rppf_p: "Don't forget your reflections! In your three reflection sessions with your supervisor, be honest about your journey. What went well? What was a struggle? How did you solve problems? This is where you show your engagement and growth as a researcher.",
+                next_checklist_btn: "Next: Final Checklist",
+                step7_title: "Final Checklist",
+                step7_heading: "Step 7: The Finish Line - Final Checklist",
+                step7_p1: "You are almost there! Before you submit, go through this final checklist. Getting a fresh pair of eyes (a friend or family member) to read it for clarity is also a great idea.",
+                check1: "Is my Research Question clearly stated on the title page and in the introduction?",
+                check2: "Is the essay under 4,000 words?",
+                check3: "Are all my graphs and tables numbered, titled, and have clear labels/units?",
+                check4: "Have I discussed limitations and suggested realistic improvements?",
+                check5: "Is my conclusion directly supported by my data?",
+                check6: "Is my bibliography consistently formatted?",
+                check7: "Have I completed my RPPF form?",
+                congrats_h: "Congratulations!",
+                congrats_p: "You have completed a major piece of independent academic research. Regardless of the outcome, you have gained invaluable skills in research, critical thinking, and perseverance. You should be incredibly proud of your effort!",
+                restart_btn: "Start Over"
+            },
+            es: {
+                main_title: "Navegador de la Monografía de Biología del BI",
+                subtitle: "Una Guía Paso a Paso Hacia el Éxito (¡y la Cordura!)",
+                progress_label: "Paso {step} de {total}: {title}",
+                step1_title: "Introducción",
+                step1_heading: "¡Bienvenido/a, Biólogo/a del BI!",
+                step1_p1: "Esta guía está aquí para desglosar la Monografía en pasos manejables. La Monografía es una maratón, no una carrera de velocidad. Es una oportunidad para convertirte en un experto/a en un tema que te apasiona. Está bien sentirse abrumado/a al principio, ¡le pasa a todo investigador! La clave es ir un paso a la vez.",
+                step1_mindset_h: "Cambio de Mentalidad: Es una Aventura, No un Examen",
+                step1_mindset_p: "No pienses en esto como una tarea enorme que puedes 'reprobar', sino como un proceso de descubrimiento. Tendrás momentos de confusión y momentos de revelación. ¡Así es el proceso científico! No buscamos la perfección; buscamos tu curiosidad, persistencia y crecimiento.",
+                begin_btn: "¡Empecemos!",
+                back_btn: "Atrás",
+                step2_title: "Encontrando tu Enfoque",
+                step2_heading: "Paso 2: Encontrando tu Enfoque",
+                step2_h3_1: "Lluvia de Ideas para un Tema",
+                step2_p1: "Los mejores temas de Monografía surgen de tu propia curiosidad. Piensa en:",
+                step2_li1: "Temas de la clase de biología sobre los que quisiste aprender más.",
+                step2_li2: "Problemas ambientales en tu área local (¡como aquí en Iowa!).",
+                step2_li3: "Un organismo, ecosistema o proceso biológico específico que te fascine.",
+                step2_example_h: "Idea de Ejemplo: Ecología de la Pradera de Pastos Altos",
+                step2_example_p: "¡Tu propio profesor, Nate, vive en una pradera reconstruida! Esto podría inspirar preguntas como: '¿Cómo difiere la biodiversidad de insectos entre una pradera de pastos altos reconstruida y un césped convencional?' o '¿Cuál es el efecto de un nutriente específico del suelo en el crecimiento del pasto Barba de Chivo (Big Bluestem)?'",
+                step2_h3_2: "Desarrollando una Pregunta de Investigación (PI)",
+                step2_p2: "Tu PI es la parte más importante de tu Monografía. Debe ser:",
+                focused: "Enfocada:",
+                step2_rq_li1: ' No "sobre plantas", sino "¿Cómo afecta el pH del suelo la tasa de germinación de la 𝘌𝘲𝘶𝘪𝘯á𝘤𝘦𝘢 𝘱ú𝘳𝘱𝘶𝘳𝘢 (𝘌𝘤𝘩𝘪𝘯𝘢𝘤𝘦𝘢 𝘱𝘶𝘳𝘱𝘶𝘳𝘦𝘢)?"',
+                testable: "Discutible/Evaluable:",
+                step2_rq_li2: ' Debes poder recopilar y analizar datos para responderla. Una pregunta como "¿Es importante la fotosíntesis?" no es debatible.',
+                feasible: "Factible:",
+                step2_rq_li3: " ¿Puedes realmente hacer este experimento en el tiempo que tienes con los recursos disponibles en tu escuela?",
+                next_rubric_btn: "Siguiente: La Rúbrica",
+                step3_title: "Descifrando la Rúbrica",
+                step3_heading: "Paso 3: Descifrando la Rúbrica",
+                step3_p1: "La rúbrica es tu mapa hacia una buena calificación. ¡No es un código secreto! Desglosemos los criterios clave basados en las últimas directrices del BI. Piensa en ellos como metas, no como obstáculos.",
+                critA_h: "Criterio A: Enfoque y Método (6 puntos)",
+                critA_p: "¿Son claros y enfocados tu tema y pregunta de investigación? ¿Es apropiado y está bien explicado tu método para investigarlo? Este es tu plan experimental.",
+                critB_h: "Criterio B: Conocimiento y Comprensión (6 puntos)",
+                critB_p: "¿Entiendes claramente la biología detrás de tu pregunta? ¿Estás usando la terminología correctamente? Aquí es donde brilla tu investigación de fondo.",
+                critC_h: "Criterio C: Pensamiento Crítico (12 puntos)",
+                critC_p: "¡Este es el más importante! Se trata de cómo analizas tus datos, discutes tus resultados, identificas las limitaciones de tu experimento y formas una conclusión. Es el '¿y qué?' de tu trabajo.",
+                critD_h: "Criterio D: Presentación (4 puntos)",
+                critD_p: "¿Está tu monografía bien estructurada, clara y dentro del límite de 4,000 palabras? ¿Son fáciles de leer tus gráficos y tablas? Se trata de profesionalismo.",
+                critE_h: "Criterio E: Compromiso (6 puntos)",
+                critE_p: "Esto se evalúa a través de tu Formulario de Reflexiones sobre la Planificación y el Progreso (RPPF). Se trata de mostrar tu proceso, tus desafíos y tu trayectoria intelectual. ¡Es la prueba de que fuiste un investigador comprometido!",
+                reminder_h: "Recordatorio Amistoso",
+                reminder_p: "No necesitas ser perfecto/a en cada categoría desde el primer día. Esta es una guía de lo que debes aspirar mientras trabajas. Volveremos a visitar estos criterios a lo largo del proceso.",
+                next_research_btn: "Siguiente: Investigación y Métodos",
+                step4_title: "Investigación y Métodos",
+                step4_heading: "Paso 4: El Plan - Investigación y Método",
+                step4_h3_1: "Investigación Preliminar (Criterio B)",
+                step4_p1: "Antes de comenzar tu experimento, necesitas convertirte en un mini-experto/a. Usa bases de datos académicas (como Google Scholar, JSTOR) para encontrar artículos científicos relacionados con tu tema. Esta investigación formará tu introducción.",
+                step4_li1: "¿Qué se sabe ya sobre este tema?",
+                step4_li2: "¿Cuáles son los principios biológicos clave en juego?",
+                step4_li3: "Esto te ayudará a formular una hipótesis evaluable.",
+                step4_h3_2: "Diseñando tu Método (Criterio A)",
+                step4_p2: "Esta es tu receta para el experimento. Debe ser tan detallada que otro estudiante pueda repetir tu experimento exactamente. Incluye:",
+                variables: "Variables:",
+                step4_method_li1: " Define claramente tus variables independiente, dependiente y controladas.",
+                materials: "Materiales:",
+                step4_method_li2: " Una lista precisa de todo el equipo y productos químicos.",
+                procedure: "Procedimiento:",
+                step4_method_li3: " Una lista numerada, paso a paso, de lo que harás.",
+                datacollection: "Recopilación de Datos:",
+                step4_method_li4: " ¿Cómo medirás y registrarás tus resultados? Planifica múltiples ensayos (al menos 5 es una buena regla general).",
+                not_perfect_h: "No Será Perfecto (¡Y Está Bien!)",
+                not_perfect_p: "Ningún experimento es impecable. Podrías olvidar un paso, o tus resultados podrían ser extraños. <strong class=\"font-semibold\" data-translate-key=\"not_failure\">¡Esto no es un fracaso!</strong> Es una oportunidad de aprendizaje. Discutirás estas limitaciones más tarde (Criterio C), lo que demuestra que eres un pensador crítico.",
+                not_failure: "¡Esto no es un fracaso!",
+                next_data_btn: "Siguiente: Datos y Análisis",
+                step5_title: "Datos y Análisis",
+                step5_heading: "Paso 5: La Parte Divertida - ¡Los Datos!",
+                step5_p1: "Has hecho el experimento, ahora tienes los datos en bruto. Es hora de darles sentido.",
+                step5_h3_1: "Procesando tus Datos",
+                step5_p2: "No presentes simplemente una tabla gigante de números en bruto. Procesa tus datos calculando:",
+                step5_li1: "Promedios (media)",
+                step5_li2: "Desviación estándar (para mostrar la dispersión de tus datos)",
+                step5_li3: "Tasas de reacción, porcentajes, etc.",
+                step5_h3_2: "Presentando tus Datos (Criterio D)",
+                step5_p3: "Usa tablas y gráficos claros y bien etiquetados. Cada gráfico debe tener:",
+                step5_graph_li1: "Un título descriptivo.",
+                step5_graph_li2: "Ejes etiquetados con unidades.",
+                step5_graph_li3: "Una leyenda o clave si es necesario.",
+                step5_graph_li4: "¡Las barras de error (usando la desviación estándar) son una excelente manera de mostrar la variabilidad de los datos y obtener altas calificaciones!",
+                step5_h3_3: "Análisis Estadístico (Criterio C)",
+                step5_p4: "Para alcanzar las bandas superiores de Pensamiento Crítico, debes realizar una prueba estadística para ver si tus resultados son significativos. Una prueba t es común para comparar dos medias. Esto proporciona evidencia matemática para tu conclusión.",
+                weird_results_h: "¿Qué pasa si mis resultados son extraños o 'incorrectos'?",
+                weird_results_p: "¡Los resultados inesperados suelen ser más interesantes que los esperados! Si tus datos no apoyan tu hipótesis, ¡está bien! Tu trabajo es analizar <span class=\"font-semibold\" data-translate-key=\"what_you_found\">lo que encontraste</span>, no lo que esperabas encontrar. Discutir por qué obtuviste esos resultados es un excelente pensamiento crítico.",
+                what_you_found: "lo que encontraste",
+                next_writing_btn: "Siguiente: Escribir la Monografía",
+                step6_title: "Escribir la Monografía",
+                step6_heading: "Paso 6: Contando tu Historia - Escribir la Monografía",
+                step6_p1: "Has hecho el trabajo duro, ahora es el momento de escribirlo. Sigue esta estructura para una monografía clara y lógica (Criterio D).",
+                struct_title: "Portada:",
+                struct_title_desc: " Título, PI, asignatura, número de palabras.",
+                struct_contents: "Índice de Contenidos.",
+                struct_intro: "Introducción:",
+                struct_intro_desc: " Atrapa al lector, proporciona contexto de tu investigación, enuncia tu PI e hipótesis. (aprox. 500 palabras)",
+                struct_method: "Metodología:",
+                struct_method_desc: " Tu plan experimental detallado. (aprox. 500-700 palabras)",
+                struct_results: "Resultados y Análisis:",
+                struct_results_desc: " Presenta tus datos procesados en tablas/gráficos y describe los hallazgos clave. <span class=\"font-semibold\" data-translate-key=\"do_not_explain\">No</span> expliques el porqué todavía. (aprox. 800-1000 palabras)",
+                do_not_explain: "No",
+                struct_discussion: "Discusión/Conclusión:",
+                struct_discussion_desc: " Este es el núcleo de tu monografía (Criterio C). Expón tu conclusión en relación con tu PI. Explica tus resultados usando principios biológicos. Discute limitaciones, errores y sugiere mejoras específicas. (aprox. 1000-1500 palabras)",
+                struct_bib: "Bibliografía:",
+                struct_bib_desc: " Citas con formato adecuado.",
+                struct_append: "Apéndices (si es necesario).",
+                rppf_h: "El RPPF (Criterio E)",
+                rppf_p: "¡No olvides tus reflexiones! En tus tres sesiones de reflexión con tu supervisor, sé honesto/a sobre tu trayectoria. ¿Qué salió bien? ¿Qué fue difícil? ¿Cómo resolviste los problemas? Aquí es donde demuestras tu compromiso y crecimiento como investigador.",
+                next_checklist_btn: "Siguiente: Lista de Verificación Final",
+                step7_title: "Lista de Verificación Final",
+                step7_heading: "Paso 7: La Meta Final - Lista de Verificación",
+                step7_p1: "¡Ya casi llegas! Antes de entregar, repasa esta lista de verificación final. Pedirle a alguien más (un amigo o familiar) que lo lea para mayor claridad también es una gran idea.",
+                check1: "¿Está mi Pregunta de Investigación claramente enunciada en la portada y en la introducción?",
+                check2: "¿La monografía tiene menos de 4,000 palabras?",
+                check3: "¿Están todos mis gráficos y tablas numerados, titulados y con etiquetas/unidades claras?",
+                check4: "¿He discutido las limitaciones y sugerido mejoras realistas?",
+                check5: "¿Está mi conclusión directamente respaldada por mis datos?",
+                check6: "¿Está mi bibliografía formateada de manera consistente?",
+                check7: "¿He completado mi formulario RPPF?",
+                congrats_h: "¡Felicidades!",
+                congrats_p: "Has completado una importante pieza de investigación académica independiente. Independientemente del resultado, has adquirido habilidades invaluables en investigación, pensamiento crítico y perseverancia. ¡Deberías estar increíblemente orgulloso/a de tu esfuerzo!",
+                restart_btn: "Empezar de Nuevo"
+            }
+        };
+
+        function setLanguage(lang) {
+            currentLang = lang;
+            document.querySelectorAll('[data-translate-key]').forEach(el => {
+                const key = el.dataset.translateKey;
+                if (translations[lang] && translations[lang][key]) {
+                    el.innerHTML = translations[lang][key];
+                }
+            });
+            document.documentElement.lang = lang;
+            
+            // Update active button
+            document.getElementById('lang-en').classList.toggle('active', lang === 'en');
+            document.getElementById('lang-es').classList.toggle('active', lang === 'es');
+
+            updateProgress(currentStep); // Re-run progress to update the title language
+        }
+
+        function showStep(stepNumber) {
+            document.querySelectorAll('.step').forEach(step => {
+                step.classList.remove('active');
+            });
+            const newStep = document.getElementById(`step-${stepNumber}`);
+            if (newStep) {
+                 newStep.classList.add('active');
+            }
+            updateProgress(stepNumber);
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function nextStep(stepNumber) {
+            if (stepNumber > totalSteps) return;
+            currentStep = stepNumber;
+            showStep(currentStep);
+        }
+
+        function prevStep(stepNumber) {
+            if (stepNumber < 1) return;
+            currentStep = stepNumber;
+            showStep(currentStep);
+        }
+        
+        function restart() {
+            const checklistItems = document.querySelectorAll('#checklist .checklist-item');
+            checklistItems.forEach(item => {
+                item.classList.remove('completed');
+                const checkbox = item.querySelector('input[type="checkbox"]');
+                if (checkbox) checkbox.checked = false;
+            });
+            nextStep(1);
+        }
+
+        function updateProgress(stepNumber) {
+            const progressBar = document.getElementById('progressBar');
+            const progressLabel = document.getElementById('progressLabel');
+            const percentage = ((stepNumber - 1) / (totalSteps - 1)) * 100;
+            progressBar.style.width = `${percentage}%`;
+            
+            const activeStep = document.getElementById(`step-${stepNumber}`);
+            const titleKey = activeStep ? activeStep.dataset.stepTitleKey : "step1_title";
+            const title = translations[currentLang][titleKey] || "Introduction";
+            
+            let labelText = translations[currentLang]['progress_label'] || "Step {step} of {total}: {title}";
+            labelText = labelText.replace('{step}', stepNumber).replace('{total}', totalSteps).replace('{title}', title);
+            progressLabel.textContent = labelText;
+        }
+
+        function initializeChecklist() {
+             const checklistItems = document.querySelectorAll('#checklist .checklist-item');
+             checklistItems.forEach(item => {
+                const checkbox = item.querySelector('input[type="checkbox"]');
+                if (checkbox) {
+                    checkbox.addEventListener('change', function() {
+                        item.classList.toggle('completed', this.checked);
+                    });
+                }
+            });
+        }
+        
+        document.addEventListener('DOMContentLoaded', function() {
+            setLanguage('en'); // Set default language
+            showStep(1);
+            initializeChecklist();
+        });
+    </script>
+
+</body>
+</html>
+
